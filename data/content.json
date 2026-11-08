@@ -192,7 +192,7 @@
       "cards": [
         {
           "label": "Song Jacket Design",
-          "image": "/uploads/0b0535_d616a93ca451424c97dc06256ba25b28.jpg",
+          "image": "/uploads/0b0535_6799b4490e064aa181be3842b830696c.png",
           "link": "",
           "blockType": "work",
           "size": "1x1",
@@ -228,7 +228,7 @@
             {
               "kind": "image",
               "src": "/uploads/0b0535_d616a93ca451424c97dc06256ba25b28.jpg",
-              "hero": true
+              "hero": false
             },
             {
               "kind": "image",
@@ -243,7 +243,7 @@
             {
               "kind": "image",
               "src": "/uploads/0b0535_6799b4490e064aa181be3842b830696c.png",
-              "hero": false
+              "hero": true
             },
             {
               "kind": "image",
@@ -493,7 +493,7 @@
         },
         {
           "label": "Illustrator",
-          "image": "/uploads/ill-works-landai-poster.png",
+          "image": "/uploads/lamdei20261024blurver-a06723.png",
           "link": "",
           "blockType": "work",
           "size": "1x2",
@@ -510,7 +510,7 @@
           "pieces": [
             {
               "kind": "image",
-              "src": "/uploads/ill-works-landai-poster.png",
+              "src": "/uploads/lamdei20261024blurver-a06723.png",
               "hero": true
             },
             {
@@ -1186,7 +1186,7 @@
         "cards": [
           {
             "label": "Song Jacket Design",
-            "image": "/uploads/0b0535_d616a93ca451424c97dc06256ba25b28.jpg",
+            "image": "/uploads/0b0535_6799b4490e064aa181be3842b830696c.png",
             "link": "",
             "blockType": "work",
             "size": "1x1",
@@ -1222,7 +1222,7 @@
               {
                 "kind": "image",
                 "src": "/uploads/0b0535_d616a93ca451424c97dc06256ba25b28.jpg",
-                "hero": true
+                "hero": false
               },
               {
                 "kind": "image",
@@ -1237,7 +1237,7 @@
               {
                 "kind": "image",
                 "src": "/uploads/0b0535_6799b4490e064aa181be3842b830696c.png",
-                "hero": false
+                "hero": true
               },
               {
                 "kind": "image",
@@ -1487,7 +1487,7 @@
           },
           {
             "label": "Illustrator",
-            "image": "/uploads/ill-works-landai-poster.png",
+            "image": "/uploads/lamdei20261024blurver-a06723.png",
             "link": "",
             "blockType": "work",
             "size": "1x2",
@@ -1504,7 +1504,7 @@
             "pieces": [
               {
                 "kind": "image",
-                "src": "/uploads/ill-works-landai-poster.png",
+                "src": "/uploads/lamdei20261024blurver-a06723.png",
                 "hero": true
               },
               {
@@ -2163,7 +2163,7 @@
     ],
     "aboutCard": {
       "intro": "Hi , I am Abbie Yeung ! A Graduated Student from Creative Media.\nI am an artist focused on multimedia and illustration design, skilled at blending delicate visual language into digital media. My design style is clean yet expressive, with a strong sense of storytelling. Through my work, I aim to build visual experiences that are both aesthetically pleasing and emotionally engaging.\n\nI believe that great design is more than a visual outcome; it’s a vessel for meaning. In every project, I remain committed to a core concept, solving problems through pure form to build a sincere connection between brand and audience.",
-      "video": "/uploads/portfolio-showcase-with-bgm-57ed4a.mp4",
+      "video": "/uploads/portfolio-showcase-with-bgm-b32dac.mp4",
       "board": {
         "id": "about-card-front",
         "layout": "canvas",
@@ -2172,7 +2172,7 @@
         "canvasHeight": 400,
         "canvasBg": "rgba(0, 0, 0, 0.99)",
         "layers": [],
-        "canvasImage": "/uploads/portfolio-card-879f46.png",
+        "canvasImage": "/uploads/portfolio-card-01-a4d3c7.png",
         "canvasImageX": 50,
         "canvasImageY": 50
       }

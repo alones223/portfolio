@@ -426,6 +426,92 @@
   .content-section.layout-canvas:not(.canvas-lock) .layer-gallery.cols-4 { grid-template-columns: repeat(2, 1fr) !important; }
 }
 
+/* ------------------------------------------------------------------ */
+/* Mobile hero canvas: image shows full-bleed, text readable           */
+/* ------------------------------------------------------------------ */
+
+/* These rules run BEFORE the general canvas-lock block so that block's
+   !important text-colour rules can still apply; the specifics below win
+   only the properties they target. */
+
+@media (max-width: 768px) {
+
+  /* Drop the padding that would push content down; let the section
+     fill naturally and anchor the board to the bottom. */
+  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] {
+    padding: 0 !important;
+    min-height: 60vh;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  /* The existing ::before carries the background image.
+     ::after adds a dark-to-transparent gradient for legibility. */
+  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(10, 25, 47, .72) 0%,
+      rgba(10, 25, 47, .20) 54%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Remove the white card; board floats at the bottom over the gradient */
+  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .canvas-board {
+    background: none !important;
+    padding: 0 20px 36px !important;
+    position: relative;
+    z-index: 1;
+    gap: 10px !important;
+    margin-top: auto;
+  }
+
+  /* Text: force white on the hero image */
+  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .layer-heading {
+    color: #fff !important;
+    text-shadow: 0 2px 16px rgba(10, 25, 47, .50) !important;
+  }
+  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .layer-text {
+    color: rgba(255, 255, 255, .92) !important;
+    text-shadow: 0 1px 10px rgba(10, 25, 47, .42) !important;
+  }
+
+  /* Pill button: thin frosted glass, no white blob.
+     The ::before/::after specular layers that carry the white fill are hidden. */
+  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .layer-button.style-pill {
+    background: rgba(255, 255, 255, .14) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(1.5) !important;
+    backdrop-filter: blur(10px) saturate(1.5) !important;
+    border: 1px solid rgba(255, 255, 255, .48) !important;
+    color: #fff !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .55),
+      0 4px 18px rgba(10, 25, 47, .22) !important;
+    text-shadow: none !important;
+  }
+  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .layer-button.style-pill::before,
+  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .layer-button.style-pill::after {
+    display: none !important;
+  }
+
+  /* Solid / outline variants on a hero image */
+  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .layer-button.style-solid {
+    background: rgba(10, 25, 47, .78) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, .22) !important;
+  }
+  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .layer-button.style-outline {
+    border-color: rgba(255, 255, 255, .72) !important;
+    color: #fff !important;
+  }
+}
+
 /* Locked boards (home hero, about, works, page headers) stop scaling here.
    Decorative words drop out; titles, copy, and galleries stack in one column
    so body text stays at 16px instead of shrinking with the canvas. */
