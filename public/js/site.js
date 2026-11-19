@@ -94,10 +94,14 @@
       var board = section.querySelector('.canvas-board');
       if (!board) return;
       var lock = section.classList.contains('canvas-lock');
-      if (phone || (stacked && !lock)) {
+      // The hero photo keeps its fitted layout on phones too (see fitPhoto).
+      var heroPhoto = lock && section.getAttribute('data-canvas-width') === 'screen' &&
+        /url\(/.test(section.style.getPropertyValue('--canvas-image'));
+      if ((phone && !heroPhoto) || (stacked && !lock)) {
         section.classList.remove('is-scaled');
         section.classList.remove('is-centered');
         section.style.removeProperty('--canvas-scale');
+        clearPhotoFit(section);
         return;
       }
       var style = window.getComputedStyle(section);
@@ -110,7 +114,68 @@
       section.style.setProperty('--canvas-scale', String(scale));
       section.classList.add('is-scaled');
       section.classList.toggle('is-centered', !screenMode && lock && scale > 0.999);
+      if (screenMode && lock) fitPhoto(section, boardWidth, scale);
+      else clearPhotoFit(section);
     });
+  }
+
+  // ---- Hero photo fit ------------------------------------------------------
+  // A screen-wide locked board paints its photo with background-size: cover,
+  // which crops and zooms the photo on desktop. Here the whole photo is fitted
+  // inside the section (never taller than the viewport) and the board is moved
+  // and scaled with the photo, so layers stay attached to the same spot on it.
+  // The side gaps are filled by a blurred copy of the photo (see canvas.css).
+  var PHOTO_VARS = ['--fit-h', '--fit-img-w', '--fit-img-h', '--fit-img-x', '--fit-img-y', '--fit-board-x', '--fit-board-y'];
+  function clearPhotoFit(section) {
+    if (!section.classList.contains('is-photo-fit')) return;
+    section.classList.remove('is-photo-fit');
+    PHOTO_VARS.forEach(function (v) { section.style.removeProperty(v); });
+  }
+  function fitPhoto(section, bw, boardScale) {
+    var raw = section.style.getPropertyValue('--canvas-image');
+    var m = /url\(\s*['"]?([^'")]+)['"]?\s*\)/.exec(raw || '');
+    if (!m) { clearPhotoFit(section); return; }
+    var dims = section._photoDims;
+    if (!dims || dims.src !== m[1]) {
+      dims = section._photoDims = { src: m[1], w: 0, h: 0 };
+      var probe = new Image();
+      probe.onload = function () {
+        dims.w = probe.naturalWidth; dims.h = probe.naturalHeight;
+        fitCanvases();
+      };
+      probe.src = m[1];
+    }
+    if (!dims.w || !dims.h) { clearPhotoFit(section); return; }
+
+    var cs = window.getComputedStyle(section);
+    var bh = parseFloat(cs.getPropertyValue('--canvas-h')) || 720;
+    var posX = (parseFloat(cs.getPropertyValue('--canvas-image-x')) || 50) / 100;
+    var posY = (parseFloat(cs.getPropertyValue('--canvas-image-y')) || 50) / 100;
+    var W = section.clientWidth;
+    var H = Math.min(bh * boardScale, Math.max(320, window.innerHeight));
+    // On phones the hero takes the photo's own proportions, so none of it is cut.
+    if (PHONE && PHONE.matches) H = W * dims.h / dims.w;
+
+    // Where the editor placed the photo on the board (background-size: cover).
+    var k0 = Math.max(bw / dims.w, bh / dims.h);
+    var x0 = (bw - dims.w * k0) * posX;
+    var y0 = (bh - dims.h * k0) * posY;
+
+    // Fit the whole photo in the section.
+    var k = Math.min(W / dims.w, H / dims.h);
+    var iw = dims.w * k, ih = dims.h * k;
+    var ix = (W - iw) / 2, iy = (H - ih) / 2;
+    var s = k / k0;
+
+    section.classList.add('is-photo-fit');
+    section.style.setProperty('--canvas-scale', String(s));
+    section.style.setProperty('--fit-h', H + 'px');
+    section.style.setProperty('--fit-img-w', iw + 'px');
+    section.style.setProperty('--fit-img-h', ih + 'px');
+    section.style.setProperty('--fit-img-x', ix + 'px');
+    section.style.setProperty('--fit-img-y', iy + 'px');
+    section.style.setProperty('--fit-board-x', (ix - x0 * s) + 'px');
+    section.style.setProperty('--fit-board-y', (iy - y0 * s) + 'px');
   }
 
   if (canvases.length) {

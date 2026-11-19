@@ -66,6 +66,34 @@
   transform: scale(var(--canvas-scale, 1));
 }
 
+/* Hero photo fit (desktop): the whole photo is shown at the size site.js
+   computed, the board follows it, and a blurred copy fills any side gaps. */
+.content-section.layout-canvas.is-photo-fit {
+  isolation: isolate;
+  height: var(--fit-h);
+  transition: height .25s ease;
+}
+.content-section.layout-canvas.is-photo-fit::before {
+  background-size: var(--fit-img-w) var(--fit-img-h);
+  background-position: var(--fit-img-x) var(--fit-img-y);
+  z-index: 0;
+}
+.content-section.layout-canvas.is-photo-fit::after {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background-image: var(--canvas-image, none);
+  background-size: cover;
+  background-position: center;
+  filter: blur(28px) brightness(.9);
+  opacity: var(--canvas-bg-alpha, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+.content-section.layout-canvas.is-photo-fit .canvas-board {
+  transform: translate(var(--fit-board-x), var(--fit-board-y)) scale(var(--canvas-scale, 1));
+}
+
 /* ------------------------------------------------------------------ layers */
 
 .layer {
@@ -438,7 +466,7 @@
 
   /* Drop the padding that would push content down; let the section
      fill naturally and anchor the board to the bottom. */
-  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit)[style*="--canvas-image"] {
     padding: 0 !important;
     min-height: 60vh;
     display: flex !important;
@@ -448,7 +476,7 @@
 
   /* The existing ::before carries the background image.
      ::after adds a dark-to-transparent gradient for legibility. */
-  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"]::after {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit)[style*="--canvas-image"]::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -463,7 +491,7 @@
   }
 
   /* Remove the white card; board floats at the bottom over the gradient */
-  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .canvas-board {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit)[style*="--canvas-image"] .canvas-board {
     background: none !important;
     padding: 0 20px 36px !important;
     position: relative;
@@ -473,18 +501,18 @@
   }
 
   /* Text: force white on the hero image */
-  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .layer-heading {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit)[style*="--canvas-image"] .layer-heading {
     color: #fff !important;
     text-shadow: 0 2px 16px rgba(10, 25, 47, .50) !important;
   }
-  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .layer-text {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit)[style*="--canvas-image"] .layer-text {
     color: rgba(255, 255, 255, .92) !important;
     text-shadow: 0 1px 10px rgba(10, 25, 47, .42) !important;
   }
 
   /* Pill button: thin frosted glass, no white blob.
      The ::before/::after specular layers that carry the white fill are hidden. */
-  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .layer-button.style-pill {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit)[style*="--canvas-image"] .layer-button.style-pill {
     background: rgba(255, 255, 255, .14) !important;
     -webkit-backdrop-filter: blur(10px) saturate(1.5) !important;
     backdrop-filter: blur(10px) saturate(1.5) !important;
@@ -495,18 +523,18 @@
       0 4px 18px rgba(10, 25, 47, .22) !important;
     text-shadow: none !important;
   }
-  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .layer-button.style-pill::before,
-  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .layer-button.style-pill::after {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit)[style*="--canvas-image"] .layer-button.style-pill::before,
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit)[style*="--canvas-image"] .layer-button.style-pill::after {
     display: none !important;
   }
 
   /* Solid / outline variants on a hero image */
-  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .layer-button.style-solid {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit)[style*="--canvas-image"] .layer-button.style-solid {
     background: rgba(10, 25, 47, .78) !important;
     color: #fff !important;
     border: 1px solid rgba(255, 255, 255, .22) !important;
   }
-  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .layer-button.style-outline {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit)[style*="--canvas-image"] .layer-button.style-outline {
     border-color: rgba(255, 255, 255, .72) !important;
     color: #fff !important;
   }
@@ -516,18 +544,18 @@
    Decorative words drop out; titles, copy, and galleries stack in one column
    so body text stays at 16px instead of shrinking with the canvas. */
 @media (max-width: 768px) {
-  .content-section.layout-canvas.canvas-lock,
-  .content-section.layout-canvas.canvas-lock.is-scaled {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit),
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit).is-scaled {
     height: auto !important;
     padding: 32px 16px 40px;
   }
 
-  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit)[style*="--canvas-image"] {
     padding-top: 28vh;
   }
 
-  .content-section.layout-canvas.canvas-lock .canvas-board,
-  .content-section.layout-canvas.canvas-lock.is-scaled .canvas-board {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .canvas-board,
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit).is-scaled .canvas-board {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -538,41 +566,41 @@
   }
 
   /* Restore full-width for everything except button layers */
-  .content-section.layout-canvas.canvas-lock .layer:not(.layer-button) {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer:not(.layer-button) {
     align-self: stretch;
   }
 
-  .content-section.layout-canvas.canvas-lock[style*="--canvas-image"] .canvas-board {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit)[style*="--canvas-image"] .canvas-board {
     background: rgba(253, 253, 253, 0.94);
     padding: 24px 20px 28px;
   }
 
   /* All layers go static/full-width; button layers get their own rule below */
-  .content-section.layout-canvas.canvas-lock .layer:not(.layer-button) {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer:not(.layer-button) {
     position: static;
     width: 100% !important;
     height: auto !important;
     min-height: 0;
   }
-  .content-section.layout-canvas.canvas-lock .layer.layer-button {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer.layer-button {
     position: static;
     width: auto !important;
     max-width: 100%;
     height: auto !important;
     min-height: 0;
   }
-  .content-section.layout-canvas.canvas-lock .layer.layer-button .layer-turn {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer.layer-button .layer-turn {
     display: inline-flex;
     width: auto;
   }
-  .content-section.layout-canvas.canvas-lock .layer.layer-button .layer-button-slot,
-  .content-section.layout-canvas.canvas-lock .layer.layer-button .layer-button-slot.is-sized {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer.layer-button .layer-button-slot,
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer.layer-button .layer-button-slot.is-sized {
     display: inline-flex !important;
     width: auto !important;
     height: auto !important;
   }
-  .content-section.layout-canvas.canvas-lock .layer.layer-button .layer-button-slot a,
-  .content-section.layout-canvas.canvas-lock .layer.layer-button .layer-button-slot.is-sized a {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer.layer-button .layer-button-slot a,
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer.layer-button .layer-button-slot.is-sized a {
     width: auto !important;
     height: auto !important;
     padding: 14px 32px;
@@ -580,19 +608,19 @@
     white-space: nowrap;
   }
 
-  .content-section.layout-canvas.canvas-lock .layer-turn {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer-turn {
     height: auto;
     transform: none !important;
   }
 
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Big word"],
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Ghost word"],
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Ghost word (top)"],
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Ghost word (bottom)"] {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Big word"],
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Ghost word"],
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Ghost word (top)"],
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Ghost word (bottom)"] {
     display: none !important;
   }
 
-  .content-section.layout-canvas.canvas-lock .layer-heading {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer-heading {
     color: var(--navy) !important;
     font-size: clamp(32px, 8vw, 48px) !important;
     line-height: 1.15 !important;
@@ -600,7 +628,7 @@
     text-align: left !important;
   }
 
-  .content-section.layout-canvas.canvas-lock .layer-text {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer-text {
     color: var(--slate) !important;
     font-size: 16px !important;
     line-height: 1.55 !important;
@@ -608,55 +636,55 @@
     text-align: left !important;
   }
 
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Tagline"] .layer-text {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Tagline"] .layer-text {
     font-size: 18px !important;
   }
 
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Heading"] { order: 1; }
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Heading highlight"] { order: 2; }
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Description"] { order: 3; }
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Category cards"] { order: 4; }
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Title"] { order: 1; }
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Title highlight"] { order: 2; }
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Rule"] { order: 3; }
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Subtitle"] { order: 4; }
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Heading"] { order: 1; }
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Heading highlight"] { order: 2; }
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Description"] { order: 3; }
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Category cards"] { order: 4; }
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Title"] { order: 1; }
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Title highlight"] { order: 2; }
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Rule"] { order: 3; }
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Subtitle"] { order: 4; }
 
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Heading highlight"],
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Title highlight"] {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Heading highlight"],
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Title highlight"] {
     display: flex;
     margin-top: -8px;
   }
 
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Heading highlight"] .layer-shape,
-  .content-section.layout-canvas.canvas-lock .layer[data-layer="Title highlight"] .layer-shape {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Heading highlight"] .layer-shape,
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer[data-layer="Title highlight"] .layer-shape {
     width: 8em;
     height: 12px !important;
     min-height: 0 !important;
     aspect-ratio: auto !important;
   }
 
-  .content-section.layout-canvas.canvas-lock .layer:has(.layer-divider) {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer:has(.layer-divider) {
     display: flex;
     justify-content: flex-start;
   }
 
-  .content-section.layout-canvas.canvas-lock .layer-divider {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer-divider {
     width: 54px !important;
     height: 2px !important;
     background: var(--navy) !important;
   }
 
-  .content-section.layout-canvas.canvas-lock .layer-gallery {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer-gallery {
     height: auto !important;
     grid-template-columns: 1fr !important;
   }
 
-  .content-section.layout-canvas.canvas-lock .layer-gallery .gallery-tile {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer-gallery .gallery-tile {
     height: auto;
   }
 
-  .content-section.layout-canvas.canvas-lock .layer-gallery img,
-  .content-section.layout-canvas.canvas-lock .layer-media {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer-gallery img,
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer-media {
     width: 100%;
     height: 100%;
   }
@@ -664,24 +692,24 @@
   /* Button layers: shrink-wrap to content width.
      Root cause: canvas-board is column flex with align-items:stretch,
      so the cross-axis (width) stretches every child. align-self:flex-start breaks that. */
-  .content-section.layout-canvas.canvas-lock .layer.layer-button {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer.layer-button {
     align-self: flex-start !important;
     width: auto !important;
     max-width: 100%;
   }
-  .content-section.layout-canvas.canvas-lock .layer.layer-button .layer-turn {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer.layer-button .layer-turn {
     display: inline-flex;
     width: auto;
     max-width: 100%;
   }
-  .content-section.layout-canvas.canvas-lock .layer.layer-button .layer-button-slot,
-  .content-section.layout-canvas.canvas-lock .layer.layer-button .layer-button-slot.is-sized {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer.layer-button .layer-button-slot,
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer.layer-button .layer-button-slot.is-sized {
     display: inline-flex !important;
     width: auto !important;
     height: auto !important;
   }
-  .content-section.layout-canvas.canvas-lock .layer.layer-button .layer-button-slot a.layer-button,
-  .content-section.layout-canvas.canvas-lock .layer.layer-button .layer-button-slot.is-sized a.layer-button {
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer.layer-button .layer-button-slot a.layer-button,
+  .content-section.layout-canvas.canvas-lock:not(.is-photo-fit) .layer.layer-button .layer-button-slot.is-sized a.layer-button {
     width: auto !important;
     height: auto !important;
     padding: 14px 32px;
